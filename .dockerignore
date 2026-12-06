@@ -1,0 +1,11 @@
+**
+!package.json
+!package-lock.json
+!vite.config.js
+!frontend/
+!frontend/**
+!backend/
+!backend/**
+**/.env*
+**/*.pem
+**/*.key

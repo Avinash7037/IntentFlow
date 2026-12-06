@@ -1,0 +1,1440 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IntentFlow API",
+    "version": "1.0.0",
+    "description": "Same-origin API. Monetary values are integer paise. Mutating requests require JSON and an authenticated session except for the authentication endpoints."
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "if_access"
+      }
+    },
+    "schemas": {
+      "error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Runtime health and environment",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Session login",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "Session register",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/auth/demo": {
+      "post": {
+        "summary": "Session demo",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Session refresh",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Session logout",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Read authorized auth/me",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workspace": {
+      "get": {
+        "summary": "Read authorized workspace",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "summary": "Read authorized products",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "summary": "Read authorized products/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "summary": "Read authorized orders",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/cart": {
+      "get": {
+        "summary": "Read authorized cart",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/wishlist": {
+      "get": {
+        "summary": "Read authorized wishlist",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "Read authorized categories",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/inventory": {
+      "get": {
+        "summary": "Read authorized inventory",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/suppliers": {
+      "get": {
+        "summary": "Read authorized suppliers",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/restocking": {
+      "get": {
+        "summary": "Read authorized restocking",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/payments": {
+      "get": {
+        "summary": "Read authorized payments",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/refunds": {
+      "get": {
+        "summary": "Read authorized refunds",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/analytics": {
+      "get": {
+        "summary": "Read authorized analytics",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/reports": {
+      "get": {
+        "summary": "Read authorized reports",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/reports/{id}": {
+      "get": {
+        "summary": "Read authorized reports/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/reports/{id}/download": {
+      "get": {
+        "summary": "Read authorized reports/{id}/download",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized PDF or CSV attachment"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "summary": "Read authorized users",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/evaluation": {
+      "get": {
+        "summary": "Read authorized evaluation",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/history": {
+      "get": {
+        "summary": "Read authorized workflows/history",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}": {
+      "get": {
+        "summary": "Read authorized workflows/{id}",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/actions": {
+      "get": {
+        "summary": "Read authorized workflows/{id}/actions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/account/profile": {
+      "post": {
+        "summary": "Update current account profile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "addresses": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "addresses"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/account/wishlist": {
+      "post": {
+        "summary": "Update current account wishlist",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/account/cart": {
+      "post": {
+        "summary": "Update current account cart",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/intents/interpret": {
+      "post": {
+        "summary": "Interpret an objective",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objective": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "objective"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/plan": {
+      "post": {
+        "summary": "Plan authorized actions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objective": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "object"
+                  },
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "object"
+                  },
+                  "payload": {
+                    "type": "object"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "inject": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "objective"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/execute": {
+      "post": {
+        "summary": "Execute a persisted workflow",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/approve": {
+      "post": {
+        "summary": "approve a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/reject": {
+      "post": {
+        "summary": "reject a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/clarify": {
+      "post": {
+        "summary": "clarify a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "choice": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/cancel": {
+      "post": {
+        "summary": "cancel a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/execute": {
+      "post": {
+        "summary": "execute a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/retry": {
+      "post": {
+        "summary": "retry a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/pause": {
+      "post": {
+        "summary": "pause a workflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    },
+    "/visits": {
+      "post": {
+        "summary": "Record a page visit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "page"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in or refresh the session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "State changed or action unavailable"
+          }
+        }
+      }
+    }
+  }
+}

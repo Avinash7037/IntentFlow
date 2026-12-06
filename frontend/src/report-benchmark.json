@@ -1,0 +1,16 @@
+[
+  {
+    "route": "Reports page",
+    "interactions": 7,
+    "pages": 2,
+    "actions": 3,
+    "status": "Completed"
+  },
+  {
+    "route": "Intent workspace",
+    "interactions": 4,
+    "pages": 1,
+    "actions": 3,
+    "status": "Completed"
+  }
+]
