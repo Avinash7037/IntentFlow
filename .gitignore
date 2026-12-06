@@ -17,3 +17,20 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local development and hackathon materials
+/docs/
+/submission/
+/tests/
+/.github/workflows/verify.yml
+/AGENTS.md
+/README.md
+/docker-compose.yml
+/.prettierrc.json
+/eslint.config.js
+/playwright.config.js
+/vitest.config.js
+/.env.example
+/backend/seed-cli.js
+/backend/fresh-demo.js
+/frontend/public/products/SOURCES.md
