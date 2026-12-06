@@ -22,7 +22,7 @@ The backend checks permissions again before execution, saves each completed step
 | Interface | React, Vite, TanStack Query, React Flow |
 | API and live updates | Node.js, Express, Socket.IO |
 | Storage | SQLite for the local demo, MongoDB for deployment |
-| Intent interpretation | Built-in parser with optional Gemini or OpenAI integration |
+| Intent interpretation | Built-in parser with optional Gemini Integration |
 
 ## Run locally
 
