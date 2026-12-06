@@ -24,7 +24,6 @@ Thumbs.db
 /tests/
 /.github/workflows/verify.yml
 /AGENTS.md
-/README.md
 /docker-compose.yml
 /.prettierrc.json
 /eslint.config.js
